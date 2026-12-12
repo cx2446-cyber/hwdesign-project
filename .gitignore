@@ -3,3 +3,4 @@ build/
 .Xil/
 .vscode/
 *.pyc
+/logs/
