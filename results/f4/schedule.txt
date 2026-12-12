@@ -1,0 +1,13 @@
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_226_1'
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_227_2'
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_228_3'
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'A'
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 8, loop 'B'
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 3, loop 'Loop 1'
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 14, loop 'C'
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 9, loop 'D'
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_147_2'
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'E'
+WARNING: [HLS 200-880] The II Violation in module 'emit_Pipeline_VITIS_LOOP_167_2' (loop 'VITIS_LOOP_167_2'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between axis write operation ('stat_axis_V_data_V_write_ln177', hls/beam.cpp:177) on port 'stat_axis_V_data_V' (hls/beam.cpp:177) and axis write operation ('stat_axis_V_data_V_write_ln177', hls/beam.cpp:177) on port 'stat_axis_V_data_V' (hls/beam.cpp:177).
+WARNING: [HLS 200-880] The II Violation in module 'emit_Pipeline_VITIS_LOOP_167_2' (loop 'VITIS_LOOP_167_2'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 1) between axis write operation ('stat_axis_V_data_V_write_ln177', hls/beam.cpp:177) on port 'stat_axis_V_data_V' (hls/beam.cpp:177) and axis write operation ('stat_axis_V_data_V_write_ln177', hls/beam.cpp:177) on port 'stat_axis_V_data_V' (hls/beam.cpp:177).
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 3, Depth = 58, loop 'VITIS_LOOP_167_2'

@@ -26,3 +26,4 @@ stalls: hardware
 	cd $(DIR) && bash ../../hls/stalls.sh 2>&1 | tee stalls.txt
 evidence: stalls
 	python hls/collect.py $(FOLD)
+	python hls/compare.py $(FOLD)

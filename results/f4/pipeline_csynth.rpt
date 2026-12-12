@@ -1,0 +1,278 @@
+
+
+================================================================
+== Vitis HLS Report for 'pipeline'
+================================================================
+* Date:           Sat Dec 12 13:23:00 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        tx
+* Solution:       sol (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg484-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.248 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-------+----------+
+    |  Latency (cycles) |  Latency (absolute) |   Interval  | Pipeline |
+    |   min   |   max   |    min   |    max   | min |  max  |   Type   |
+    +---------+---------+----------+----------+-----+-------+----------+
+    |      313|    16681|  3.130 us|  0.167 ms|  308|  16676|  dataflow|
+    +---------+---------+----------+----------+-----+-------+----------+
+
+    + Detail: 
+        * Instance: 
+        +----------------+-------------+---------+---------+-----------+-----------+-----+-------+-----------------------------------------+
+        |                |             |  Latency (cycles) |   Latency (absolute)  |   Interval  |                 Pipeline                |
+        |    Instance    |    Module   |   min   |   max   |    min    |    max    | min |  max  |                   Type                  |
+        +----------------+-------------+---------+---------+-----------+-----------+-----+-------+-----------------------------------------+
+        |unpack_U0       |unpack       |        3|     1026|  30.000 ns|  10.260 us|    2|   1025|  loop auto-rewind stp (delay=0 cycle(s))|
+        |precode_U0      |precode      |       24|    16392|   0.240 us|   0.164 ms|   17|  16385|  loop auto-rewind stp (delay=0 cycle(s))|
+        |interpolate_U0  |interpolate  |      307|    16675|   3.070 us|   0.167 ms|  307|  16675|                                       no|
+        |calibrate_U0    |calibrate    |       38|     8222|   0.380 us|  82.220 us|   38|   8222|                                       no|
+        |emit_U0         |emit         |      175|     8359|   1.750 us|  83.590 us|  175|   8359|                                       no|
+        +----------------+-------------+---------+---------+-----------+-----------+-----+-------+-----------------------------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|      2|    -|
+|FIFO             |        6|    -|     554|    352|    -|
+|Instance         |        -|   97|   35626|  46951|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       -|      -|    -|
+|Register         |        -|    -|       -|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        6|   97|   36180|  47305|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        2|   44|      34|     88|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +----------------+-------------+---------+----+-------+-------+-----+
+    |    Instance    |    Module   | BRAM_18K| DSP|   FF  |  LUT  | URAM|
+    +----------------+-------------+---------+----+-------+-------+-----+
+    |calibrate_U0    |calibrate    |        0|  40|   6358|   5541|    0|
+    |emit_U0         |emit         |        0|   1|   5850|   4740|    0|
+    |interpolate_U0  |interpolate  |        0|  40|  21710|  34667|    0|
+    |precode_U0      |precode      |        0|  16|   1690|   1791|    0|
+    |unpack_U0       |unpack       |        0|   0|     18|    212|    0|
+    +----------------+-------------+---------+----+-------+-------+-----+
+    |Total           |             |        0|  97|  35626|  46951|    0|
+    +----------------+-------------+---------+----+-------+-------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    +------------+---------+-----+----+-----+------+-----+---------+
+    |    Name    | BRAM_18K|  FF | LUT| URAM| Depth| Bits| Size:D*B|
+    +------------+---------+-----+----+-----+------+-----+---------+
+    |codes_U     |        0|   99|  68|    0|     4|  128|      512|
+    |filtered_U  |        0|   99|  68|    0|     4|  256|     1024|
+    |precoded_U  |        0|   99|  68|    0|     4|  192|      768|
+    |records_U   |        6|  158|  80|    0|    16|   92|     1472|
+    |symbols_U   |        0|   99|  68|    0|     4|  128|      512|
+    +------------+---------+-----+----+-----+------+-----+---------+
+    |Total       |        6|  554| 352|    0|    32|  796|     4288|
+    +------------+---------+-----+----+-----+------+-----+---------+
+
+    * Expression: 
+    +--------------+----------+----+---+----+------------+------------+
+    | Variable Name| Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +--------------+----------+----+---+----+------------+------------+
+    |ap_idle       |       and|   0|  0|   2|           1|           1|
+    +--------------+----------+----+---+----+------------+------------+
+    |Total         |          |   0|  0|   2|           1|           1|
+    +--------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    N/A
+
+    * Register: 
+    N/A
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++----------------------+-----+-----+------------+--------------------+--------------+
+|       RTL Ports      | Dir | Bits|  Protocol  |    Source Object   |    C Type    |
++----------------------+-----+-----+------------+--------------------+--------------+
+|s_axis_TDATA          |   in|  128|        axis|     s_axis_V_data_V|       pointer|
+|s_axis_TKEEP          |   in|   16|        axis|     s_axis_V_keep_V|       pointer|
+|s_axis_TSTRB          |   in|   16|        axis|     s_axis_V_strb_V|       pointer|
+|s_axis_TLAST          |   in|    1|        axis|     s_axis_V_last_V|       pointer|
+|s_axis_TVALID         |   in|    1|        axis|     s_axis_V_last_V|       pointer|
+|s_axis_TREADY         |  out|    1|        axis|     s_axis_V_last_V|       pointer|
+|x_axis_TDATA          |  out|  128|        axis|     x_axis_V_data_V|       pointer|
+|x_axis_TKEEP          |  out|   16|        axis|     x_axis_V_keep_V|       pointer|
+|x_axis_TSTRB          |  out|   16|        axis|     x_axis_V_strb_V|       pointer|
+|x_axis_TLAST          |  out|    1|        axis|     x_axis_V_last_V|       pointer|
+|x_axis_TVALID         |  out|    1|        axis|     x_axis_V_last_V|       pointer|
+|x_axis_TREADY         |   in|    1|        axis|     x_axis_V_last_V|       pointer|
+|stat_axis_TDATA       |  out|   32|        axis|  stat_axis_V_data_V|       pointer|
+|stat_axis_TKEEP       |  out|    4|        axis|  stat_axis_V_keep_V|       pointer|
+|stat_axis_TSTRB       |  out|    4|        axis|  stat_axis_V_strb_V|       pointer|
+|stat_axis_TLAST       |  out|    1|        axis|  stat_axis_V_last_V|       pointer|
+|stat_axis_TVALID      |  out|    1|        axis|  stat_axis_V_last_V|       pointer|
+|stat_axis_TREADY      |   in|    1|        axis|  stat_axis_V_last_V|       pointer|
+|L                     |   in|    3|     ap_none|                   L|        scalar|
+|L_ap_vld              |   in|    1|     ap_none|                   L|        scalar|
+|N                     |   in|   11|     ap_none|                   N|        scalar|
+|N_ap_vld              |   in|    1|     ap_none|                   N|        scalar|
+|w_0_address0          |  out|    4|   ap_memory|                 w_0|         array|
+|w_0_ce0               |  out|    1|   ap_memory|                 w_0|         array|
+|w_0_d0                |  out|   32|   ap_memory|                 w_0|         array|
+|w_0_q0                |   in|   32|   ap_memory|                 w_0|         array|
+|w_0_we0               |  out|    1|   ap_memory|                 w_0|         array|
+|w_0_address1          |  out|    4|   ap_memory|                 w_0|         array|
+|w_0_ce1               |  out|    1|   ap_memory|                 w_0|         array|
+|w_0_d1                |  out|   32|   ap_memory|                 w_0|         array|
+|w_0_q1                |   in|   32|   ap_memory|                 w_0|         array|
+|w_0_we1               |  out|    1|   ap_memory|                 w_0|         array|
+|w_1_address0          |  out|    4|   ap_memory|                 w_1|         array|
+|w_1_ce0               |  out|    1|   ap_memory|                 w_1|         array|
+|w_1_d0                |  out|   32|   ap_memory|                 w_1|         array|
+|w_1_q0                |   in|   32|   ap_memory|                 w_1|         array|
+|w_1_we0               |  out|    1|   ap_memory|                 w_1|         array|
+|w_1_address1          |  out|    4|   ap_memory|                 w_1|         array|
+|w_1_ce1               |  out|    1|   ap_memory|                 w_1|         array|
+|w_1_d1                |  out|   32|   ap_memory|                 w_1|         array|
+|w_1_q1                |   in|   32|   ap_memory|                 w_1|         array|
+|w_1_we1               |  out|    1|   ap_memory|                 w_1|         array|
+|w_2_address0          |  out|    4|   ap_memory|                 w_2|         array|
+|w_2_ce0               |  out|    1|   ap_memory|                 w_2|         array|
+|w_2_d0                |  out|   32|   ap_memory|                 w_2|         array|
+|w_2_q0                |   in|   32|   ap_memory|                 w_2|         array|
+|w_2_we0               |  out|    1|   ap_memory|                 w_2|         array|
+|w_2_address1          |  out|    4|   ap_memory|                 w_2|         array|
+|w_2_ce1               |  out|    1|   ap_memory|                 w_2|         array|
+|w_2_d1                |  out|   32|   ap_memory|                 w_2|         array|
+|w_2_q1                |   in|   32|   ap_memory|                 w_2|         array|
+|w_2_we1               |  out|    1|   ap_memory|                 w_2|         array|
+|w_3_address0          |  out|    4|   ap_memory|                 w_3|         array|
+|w_3_ce0               |  out|    1|   ap_memory|                 w_3|         array|
+|w_3_d0                |  out|   32|   ap_memory|                 w_3|         array|
+|w_3_q0                |   in|   32|   ap_memory|                 w_3|         array|
+|w_3_we0               |  out|    1|   ap_memory|                 w_3|         array|
+|w_3_address1          |  out|    4|   ap_memory|                 w_3|         array|
+|w_3_ce1               |  out|    1|   ap_memory|                 w_3|         array|
+|w_3_d1                |  out|   32|   ap_memory|                 w_3|         array|
+|w_3_q1                |   in|   32|   ap_memory|                 w_3|         array|
+|w_3_we1               |  out|    1|   ap_memory|                 w_3|         array|
+|taps_0_val1           |   in|   16|     ap_none|         taps_0_val1|        scalar|
+|taps_0_val1_ap_vld    |   in|    1|     ap_none|         taps_0_val1|        scalar|
+|taps_1_val2           |   in|   16|     ap_none|         taps_1_val2|        scalar|
+|taps_1_val2_ap_vld    |   in|    1|     ap_none|         taps_1_val2|        scalar|
+|taps_2_val3           |   in|   16|     ap_none|         taps_2_val3|        scalar|
+|taps_2_val3_ap_vld    |   in|    1|     ap_none|         taps_2_val3|        scalar|
+|taps_3_val4           |   in|   16|     ap_none|         taps_3_val4|        scalar|
+|taps_3_val4_ap_vld    |   in|    1|     ap_none|         taps_3_val4|        scalar|
+|taps_4_val5           |   in|   16|     ap_none|         taps_4_val5|        scalar|
+|taps_4_val5_ap_vld    |   in|    1|     ap_none|         taps_4_val5|        scalar|
+|taps_5_val6           |   in|   16|     ap_none|         taps_5_val6|        scalar|
+|taps_5_val6_ap_vld    |   in|    1|     ap_none|         taps_5_val6|        scalar|
+|taps_6_val7           |   in|   16|     ap_none|         taps_6_val7|        scalar|
+|taps_6_val7_ap_vld    |   in|    1|     ap_none|         taps_6_val7|        scalar|
+|taps_7_val8           |   in|   16|     ap_none|         taps_7_val8|        scalar|
+|taps_7_val8_ap_vld    |   in|    1|     ap_none|         taps_7_val8|        scalar|
+|taps_8_val9           |   in|   16|     ap_none|         taps_8_val9|        scalar|
+|taps_8_val9_ap_vld    |   in|    1|     ap_none|         taps_8_val9|        scalar|
+|taps_9_val10          |   in|   16|     ap_none|        taps_9_val10|        scalar|
+|taps_9_val10_ap_vld   |   in|    1|     ap_none|        taps_9_val10|        scalar|
+|taps_10_val11         |   in|   16|     ap_none|       taps_10_val11|        scalar|
+|taps_10_val11_ap_vld  |   in|    1|     ap_none|       taps_10_val11|        scalar|
+|taps_11_val12         |   in|   16|     ap_none|       taps_11_val12|        scalar|
+|taps_11_val12_ap_vld  |   in|    1|     ap_none|       taps_11_val12|        scalar|
+|taps_12_val13         |   in|   16|     ap_none|       taps_12_val13|        scalar|
+|taps_12_val13_ap_vld  |   in|    1|     ap_none|       taps_12_val13|        scalar|
+|taps_13_val14         |   in|   16|     ap_none|       taps_13_val14|        scalar|
+|taps_13_val14_ap_vld  |   in|    1|     ap_none|       taps_13_val14|        scalar|
+|taps_14_val15         |   in|   16|     ap_none|       taps_14_val15|        scalar|
+|taps_14_val15_ap_vld  |   in|    1|     ap_none|       taps_14_val15|        scalar|
+|taps_15_val16         |   in|   16|     ap_none|       taps_15_val16|        scalar|
+|taps_15_val16_ap_vld  |   in|    1|     ap_none|       taps_15_val16|        scalar|
+|taps_16_val17         |   in|   16|     ap_none|       taps_16_val17|        scalar|
+|taps_16_val17_ap_vld  |   in|    1|     ap_none|       taps_16_val17|        scalar|
+|gain_0_address0       |  out|    2|   ap_memory|              gain_0|         array|
+|gain_0_ce0            |  out|    1|   ap_memory|              gain_0|         array|
+|gain_0_d0             |  out|   32|   ap_memory|              gain_0|         array|
+|gain_0_q0             |   in|   32|   ap_memory|              gain_0|         array|
+|gain_0_we0            |  out|    1|   ap_memory|              gain_0|         array|
+|gain_0_address1       |  out|    2|   ap_memory|              gain_0|         array|
+|gain_0_ce1            |  out|    1|   ap_memory|              gain_0|         array|
+|gain_0_d1             |  out|   32|   ap_memory|              gain_0|         array|
+|gain_0_q1             |   in|   32|   ap_memory|              gain_0|         array|
+|gain_0_we1            |  out|    1|   ap_memory|              gain_0|         array|
+|gain_1_address0       |  out|    2|   ap_memory|              gain_1|         array|
+|gain_1_ce0            |  out|    1|   ap_memory|              gain_1|         array|
+|gain_1_d0             |  out|   32|   ap_memory|              gain_1|         array|
+|gain_1_q0             |   in|   32|   ap_memory|              gain_1|         array|
+|gain_1_we0            |  out|    1|   ap_memory|              gain_1|         array|
+|gain_1_address1       |  out|    2|   ap_memory|              gain_1|         array|
+|gain_1_ce1            |  out|    1|   ap_memory|              gain_1|         array|
+|gain_1_d1             |  out|   32|   ap_memory|              gain_1|         array|
+|gain_1_q1             |   in|   32|   ap_memory|              gain_1|         array|
+|gain_1_we1            |  out|    1|   ap_memory|              gain_1|         array|
+|gain_2_address0       |  out|    2|   ap_memory|              gain_2|         array|
+|gain_2_ce0            |  out|    1|   ap_memory|              gain_2|         array|
+|gain_2_d0             |  out|   32|   ap_memory|              gain_2|         array|
+|gain_2_q0             |   in|   32|   ap_memory|              gain_2|         array|
+|gain_2_we0            |  out|    1|   ap_memory|              gain_2|         array|
+|gain_2_address1       |  out|    2|   ap_memory|              gain_2|         array|
+|gain_2_ce1            |  out|    1|   ap_memory|              gain_2|         array|
+|gain_2_d1             |  out|   32|   ap_memory|              gain_2|         array|
+|gain_2_q1             |   in|   32|   ap_memory|              gain_2|         array|
+|gain_2_we1            |  out|    1|   ap_memory|              gain_2|         array|
+|gain_3_address0       |  out|    2|   ap_memory|              gain_3|         array|
+|gain_3_ce0            |  out|    1|   ap_memory|              gain_3|         array|
+|gain_3_d0             |  out|   32|   ap_memory|              gain_3|         array|
+|gain_3_q0             |   in|   32|   ap_memory|              gain_3|         array|
+|gain_3_we0            |  out|    1|   ap_memory|              gain_3|         array|
+|gain_3_address1       |  out|    2|   ap_memory|              gain_3|         array|
+|gain_3_ce1            |  out|    1|   ap_memory|              gain_3|         array|
+|gain_3_d1             |  out|   32|   ap_memory|              gain_3|         array|
+|gain_3_q1             |   in|   32|   ap_memory|              gain_3|         array|
+|gain_3_we1            |  out|    1|   ap_memory|              gain_3|         array|
+|flag                  |  out|    1|      ap_vld|                flag|       pointer|
+|flag_ap_vld           |  out|    1|      ap_vld|                flag|       pointer|
+|ap_clk                |   in|    1|  ap_ctrl_hs|            pipeline|  return value|
+|ap_rst                |   in|    1|  ap_ctrl_hs|            pipeline|  return value|
+|ap_start              |   in|    1|  ap_ctrl_hs|            pipeline|  return value|
+|ap_done               |  out|    1|  ap_ctrl_hs|            pipeline|  return value|
+|ap_ready              |  out|    1|  ap_ctrl_hs|            pipeline|  return value|
+|ap_idle               |  out|    1|  ap_ctrl_hs|            pipeline|  return value|
+|ap_continue           |   in|    1|  ap_ctrl_hs|            pipeline|  return value|
++----------------------+-----+-----+------------+--------------------+--------------+
+

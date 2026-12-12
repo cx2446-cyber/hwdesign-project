@@ -1,0 +1,16 @@
+mkdir -p build results
+python -m unittest discover -s tests -v
+test_complex_and_group_order (test_model.ReferenceTests.test_complex_and_group_order) ... ok
+test_hand_vector (test_model.ReferenceTests.test_hand_vector) ... ok
+test_impulse_and_reset (test_model.ReferenceTests.test_impulse_and_reset) ... ok
+test_max_block (test_model.ReferenceTests.test_max_block) ... ok
+test_rounding_and_rails (test_model.ReferenceTests.test_rounding_and_rails) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.516s
+
+OK
+python -m model.vectors
+6463 1 8 48
+6464 17 136 48
+6465 1024 8192 48

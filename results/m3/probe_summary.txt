@@ -1,0 +1,23 @@
+****** vitis-run v2026.1 (64-bit)
+L=1 N=1 last=7
+L=1 N=2 last=15
+L=1 N=17 last=135
+L=1 N=1023 last=8183
+L=1 N=1024 last=8191
+L=2 N=1 last=7
+L=2 N=2 last=15
+L=2 N=17 last=135
+L=2 N=1023 last=8183
+L=2 N=1024 last=8191
+L=3 N=1 last=7
+L=3 N=2 last=15
+L=3 N=17 last=135
+L=3 N=1023 last=8183
+L=3 N=1024 last=8191
+L=4 N=1 last=7
+L=4 N=2 last=15
+L=4 N=17 last=135
+L=4 N=1023 last=8183
+L=4 N=1024 last=8191
+PASS lane_probe: 20 valid blocks, 8 rejected starts
+INFO: [SIM 211-1] CSim done with 0 errors.

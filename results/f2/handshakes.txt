@@ -1,0 +1,13 @@
+JOB 0 stall=0 start=318 first_i=319 last_i=8778 first_x=689 last_x=8880 last_stat=8985 done=9045 latency=8727 steady=7168/896
+PEAK 4 4 1 3 12
+JOB 1 stall=0 start=9050 first_i=9051 last_i=17510 first_x=9421 last_x=17612 last_stat=17717 done=17777 latency=8727 steady=7168/896
+PEAK 4 4 1 3 12
+JOB 2 stall=1 start=17782 first_i=17783 last_i=26242 first_x=18153 last_x=26345 last_stat=26450 done=26509 latency=8727 steady=7168/896
+PEAK 4 4 1 3 12
+JOB 3 stall=7 start=26514 first_i=26515 last_i=34974 first_x=26885 last_x=35083 last_stat=35188 done=35241 latency=8727 steady=7168/896
+PEAK 4 4 1 3 12
+JOB 4 stall=64 start=35246 first_i=35248 last_i=43706 first_x=35617 last_x=43872 last_stat=43977 done=43977 latency=8731 steady=7168/896
+PEAK 4 4 1 3 12
+JOB 5 stall=-1 start=43982 first_i=43983 last_i=55250 first_x=44355 last_x=55390 last_stat=55507 done=55565 latency=11583 steady=9708/896
+PEAK 4 4 4 4 13
+PASS six maximum blocks

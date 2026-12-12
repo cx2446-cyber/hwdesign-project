@@ -1,0 +1,16 @@
+RRC half including center [-117, 68, 124, -176, -35, 215, -174, -68, 492, -424, -869, 1513, 1229, -3946, -1488, 14408, 24754]
+angle peak fixed_SLL_dB float_SLL_dB
+-40 -40.0 -13.147 -13.147
+-10 -10.0 -13.1491 -13.1491
+20 20.0 -13.1527 -13.1526
+50 50.0 -13.1473 -13.1473
+matched 0 aggregate leakage dB -20.8491
+matched 1 aggregate leakage dB -20.3308
+matched 2 aggregate leakage dB -19.6895
+matched 3 aggregate leakage dB -17.8325
+ZF 0 aggregate leakage dB -82.606
+ZF 1 aggregate leakage dB -82.5479
+ZF 2 aggregate leakage dB -82.2851
+ZF 3 aggregate leakage dB -82.2907
+ZF RMS EVM percent 0.008386850391511765
+RMS before and after 0.029851199667533638 1.3154061223449251e-05
